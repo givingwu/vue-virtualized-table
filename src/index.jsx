@@ -304,6 +304,13 @@ export default {
 
         this.pingedLeft = mergedScrollLeft > 0
         this.pingedRight = mergedScrollLeft < scrollWidth - clientWidth
+
+        if (currentTarget === scrollBodyRef) {
+          this.$emit('scroll', {
+            scrollLeft: mergedScrollLeft,
+            scrollTop: mergedScrollTop
+          })
+        }
       }
     },
 
