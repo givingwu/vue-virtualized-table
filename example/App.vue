@@ -61,6 +61,13 @@
           <Radio label="fixed">Fixed</Radio>
         </RadioGroup>
       </FormItem>
+      <FormItem label="商品 ID 排序">
+        <RadioGroup v-model="sortOrder">
+          <Radio label="original">原序</Radio>
+          <Radio label="asc">升序</Radio>
+          <Radio label="desc">降序</Radio>
+        </RadioGroup>
+      </FormItem>
     </Form>
 
     <!-- <VirtualTableBefore
@@ -77,7 +84,7 @@
       row-key="id"
       :scroll="scroll"
       :columns="columns"
-      :data-source="hasData ? dataSource : []"
+      :data-source="hasData ? sortedDataSource : []"
       v-bind="state"
     />
   </div>
@@ -137,6 +144,7 @@ export default {
         tableLayout: 'fixed'
       },
       hasData: true,
+      sortOrder: 'original',
       scroll,
       dataSource: Object.freeze(dataSource),
       columns: [
@@ -183,6 +191,17 @@ export default {
           key: 5
         }
       ]
+    }
+  },
+
+  computed: {
+    sortedDataSource() {
+      const { dataSource, sortOrder } = this
+      if (sortOrder === 'original') {
+        return dataSource
+      }
+
+      return dataSource.slice().sort((a, b) => (sortOrder === 'asc' ? a.id - b.id : b.id - a.id))
     }
   },
 
