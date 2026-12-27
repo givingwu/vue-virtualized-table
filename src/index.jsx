@@ -276,7 +276,7 @@ export default {
       }
     },
 
-    onScroll({ currentTarget, scrollLeft, scrollTop }) {
+    onScroll({ currentTarget, scrollLeft, scrollTop, type }) {
       const mergedScrollLeft = isNumber(scrollLeft)
         ? scrollLeft
         : currentTarget.scrollLeft
@@ -305,7 +305,7 @@ export default {
         this.pingedLeft = mergedScrollLeft > 0
         this.pingedRight = mergedScrollLeft < scrollWidth - clientWidth
 
-        if (currentTarget === scrollBodyRef) {
+        if (currentTarget === scrollBodyRef && type === 'scroll') {
           this.$emit('scroll', {
             scrollLeft: mergedScrollLeft,
             scrollTop: mergedScrollTop
