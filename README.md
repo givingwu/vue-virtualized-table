@@ -45,6 +45,35 @@ export default {
 }
 ```
 
+### Listening for scroll events
+
+In Vue 2, use `@scroll` to receive the horizontal and vertical offsets when the table body scrolls.
+
+```vue
+<template>
+  <VirtualTable row-key="id" :columns="columns" :data-source="dataSource"
+    :scroll="{ y: 200 }" @scroll="onScroll" />
+</template>
+
+<script>
+import VirtualTable from 'vue-virtualized-table'
+
+export default {
+  components: { VirtualTable },
+  props: { columns: Array, dataSource: Array },
+  methods: {
+    onScroll({ scrollLeft, scrollTop }) {
+      console.log(scrollLeft, scrollTop)
+    }
+  }
+}
+</script>
+```
+
+### Sorting rows
+
+The [sorting example](./example/App.vue) implements sorting in the parent component. Its computed property `sortedDataSource` copies the root array with `dataSource.slice()` and sorts the copy by `id` in ascending or descending order. To restore the original order, it returns `dataSource` unchanged.
+
 ## API
 
 ### props
