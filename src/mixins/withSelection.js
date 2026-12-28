@@ -30,13 +30,13 @@ export const methods = {
    * @param {RowKey} rowKey
    */
   toggleRowSelection(rowKey, nativeEvent) {
-    if (!rowKey) return
+    if (rowKey == null) return
 
     let record = this.adaptKeyToRow(rowKey)
     rowKey = this.adaptRowKey(record)
 
-    if (rowKey) {
-      const { type, selectedRowKeys = [] } = this.rowSelection || {}
+    if (rowKey != null) {
+      const { type } = this.rowSelection || {}
       let isSelected = false
 
       if (type === 'radio') {
@@ -50,15 +50,10 @@ export const methods = {
       }
 
       if (type === 'checkbox') {
-        isSelected = selectedRowKeys.includes(rowKey)
-
-        if (isSelected) {
-          selectedRowKeys.splice(selectedRowKeys.indexOf(rowKey), 1)
-        } else {
-          selectedRowKeys.push(rowKey)
-        }
-
-        this.selectedRowKeys = selectedRowKeys
+        isSelected = this.isRowSelected(rowKey)
+        this.selectedRowKeys = isSelected
+          ? this.selectedRowKeys.filter((key) => key !== rowKey)
+          : [...this.selectedRowKeys, rowKey]
       }
 
       const selected = !isSelected
