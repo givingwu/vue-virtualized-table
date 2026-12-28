@@ -67,6 +67,7 @@
           <Radio label="asc">升序</Radio>
           <Radio label="desc">降序</Radio>
         </RadioGroup>
+        <span role="status">当前排序：{{ { original: '原序', asc: '升序', desc: '降序' }[sortOrder] }}</span>
       </FormItem>
     </Form>
 
