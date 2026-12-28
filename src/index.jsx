@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { TableProps, TableComponents } from './interface'
+import { TableProps, TableComponents, MULTIPLE_SELECTION_MODE } from './interface'
 import * as Expansion from './mixins/withExpansion'
 import * as Selection from './mixins/withSelection'
 import * as Virtualization from './mixins/withVirtualization'
@@ -101,8 +101,31 @@ export default {
     horizonScroll() {
       return !!(this.scroll && this.scroll.x)
     },
+    tableColumns() {
+      const { columns, rowSelection } = this
+      if (!rowSelection || rowSelection.type !== MULTIPLE_SELECTION_MODE) {
+        return columns
+      }
+
+      const first = columns[0]
+      const selectionColumn = {
+        key: '__selection__',
+        label: '',
+        width: 48,
+        align: 'center',
+        fixed: first && (first.fixed === true || first.fixed === 'left'),
+        render(h, { store, row }) {
+          // Let the click bubble to BodyRow so selection toggles only once.
+          return h('input', {
+            attrs: { type: 'checkbox', 'aria-label': '选择行' },
+            domProps: { checked: store.isRowSelected(row) }
+          })
+        }
+      }
+      return [selectionColumn, ...columns]
+    },
     flattenColumns() {
-      return flatColumns(this.columns, this.direction)
+      return flatColumns(this.tableColumns, this.direction)
     },
     stickyOffsets() {
       return getStickyOffset(
@@ -353,7 +376,7 @@ export default {
       bordered,
       size,
       scroll,
-      columns,
+      tableColumns: columns,
       components,
       showHeader,
       expandable = {},
