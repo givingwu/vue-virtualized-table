@@ -195,8 +195,8 @@ export const TableProps = {
   } */
   // Whether to use virtualize scroll behavior
   useVirtual: BOOLEAN_FALSE_PROP,
-  // The row height number of per row in TableBody
-  rowHeight: { type: Number },
+  // Body row height in pixels, or (record, index) => height
+  rowHeight: { type: [Number, Function] },
   // The row index to specify where the view scroll to
   scrollToRow: { type: Number, default: -1 },
 

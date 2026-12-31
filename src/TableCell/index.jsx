@@ -1,9 +1,8 @@
 /* eslint-disable vue/require-default-prop */
-import { OBJECT_PROP } from '../interface'
+import { FUNC_PROP, OBJECT_PROP } from '../interface'
 import {
   isArray,
   isString,
-  isNumber,
   isObject,
   isFunction
 } from '../utils/type'
@@ -15,9 +14,7 @@ export default {
 
   inject: {
     store: OBJECT_PROP,
-    rowHeight: {
-      type: [String, Number]
-    }
+    getBodyRowHeight: FUNC_PROP
   },
 
   props: {
@@ -73,7 +70,7 @@ export default {
       align,
       rowType
     } = props
-    const { store, rowHeight } = injections
+    const { store, getBodyRowHeight } = injections
     const isHeader = rowType === 'header'
     const cellPrefixCls = `${prefixCls}-cell`
     const value = record[prop]
@@ -145,6 +142,8 @@ export default {
       return null
     }
 
+    const height =
+      !isHeader && props.record ? getBodyRowHeight(record, index) : undefined
     const componentProps = {
       attrs: {
         title,
@@ -170,7 +169,7 @@ export default {
         ...additionalProps.style,
         ...alignStyle,
         ...fixedStyle,
-        height: !isHeader && isNumber(+rowHeight) ? rowHeight + 'px' : rowHeight
+        height: typeof height === 'number' ? height + 'px' : height
       },
       ref: null
     }
